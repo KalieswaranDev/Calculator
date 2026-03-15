@@ -1,0 +1,310 @@
+/* ═══════════════════════════════════════════════════════
+   XPENSE — Monthly Expense Tracker
+   style.css  |  Custom styles layered on top of Tailwind
+═══════════════════════════════════════════════════════ */
+
+/* ── CSS Custom Properties ── */
+:root {
+  --font-display : 'Syne', sans-serif;
+  --font-body    : 'DM Sans', sans-serif;
+  --font-mono    : 'DM Mono', monospace;
+
+  --violet       : #7c3aed;
+  --violet-light : #8b5cf6;
+  --indigo       : #4f46e5;
+  --surface      : #111118;
+  --surface-2    : #16161f;
+  --surface-3    : #1c1c27;
+  --border       : rgba(255, 255, 255, 0.06);
+  --border-light : rgba(255, 255, 255, 0.10);
+}
+
+/* ── Base Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Font utilities ── */
+.font-display { font-family: var(--font-display); }
+.font-body    { font-family: var(--font-body); }
+.font-mono    { font-family: var(--font-mono); }
+
+/* ── Body background with top glow ── */
+body {
+  font-family: var(--font-body);
+  background: #0a0a0f;
+  background-image: radial-gradient(
+    ellipse 70% 35% at 50% -5%,
+    rgba(124, 58, 237, .18) 0%,
+    transparent 70%
+  );
+  background-attachment: fixed;
+}
+
+/* ══════════════════════════════════════
+   CARD COMPONENT
+══════════════════════════════════════ */
+.card {
+  background  : var(--surface);
+  border      : 1px solid var(--border);
+  border-radius: 1rem;
+  position    : relative;
+  overflow    : hidden;
+  transition  : border-color 0.25s ease;
+}
+
+/* Subtle inner gloss */
+.card::before {
+  content      : '';
+  position     : absolute;
+  inset        : 0;
+  border-radius: inherit;
+  background   : linear-gradient(135deg, rgba(255,255,255,.025) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.card:hover { border-color: var(--border-light); }
+
+/* Hover lift effect for summary cards */
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.25s ease;
+}
+.hover-lift:hover {
+  transform  : translateY(-2px);
+  box-shadow : 0 12px 32px rgba(0, 0, 0, .4);
+}
+
+/* ══════════════════════════════════════
+   ICON BADGE
+══════════════════════════════════════ */
+.icon-badge {
+  width          : 2rem;
+  height         : 2rem;
+  border-radius  : .5rem;
+  display        : flex;
+  align-items    : center;
+  justify-content: center;
+  flex-shrink    : 0;
+}
+
+/* ══════════════════════════════════════
+   BUTTONS
+══════════════════════════════════════ */
+.btn-primary {
+  background : linear-gradient(135deg, var(--violet) 0%, var(--indigo) 100%);
+  color      : #fff;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  border     : none;
+  cursor     : pointer;
+  transition : opacity 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn-primary:hover {
+  opacity   : 0.9;
+  transform : translateY(-1px);
+  box-shadow: 0 6px 24px rgba(124, 58, 237, .35);
+}
+.btn-primary:active { transform: translateY(0); box-shadow: none; }
+
+.btn-secondary {
+  background: rgba(255,255,255,.06);
+  border    : 1px solid var(--border-light);
+  color     : #a1a1aa;
+  font-family: var(--font-mono);
+  cursor    : pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.btn-secondary:hover { background: rgba(255,255,255,.10); color: #e4e4e7; }
+
+.btn-danger {
+  background: rgba(239,68,68,.08);
+  border    : 1px solid rgba(239,68,68,.2);
+  color     : #f87171;
+  font-family: var(--font-mono);
+  cursor    : pointer;
+  transition: background 0.15s ease;
+}
+.btn-danger:hover { background: rgba(239,68,68,.14); }
+
+/* ══════════════════════════════════════
+   FORM INPUTS
+══════════════════════════════════════ */
+.input-field {
+  width         : 100%;
+  background    : rgba(255,255,255,.04);
+  border        : 1px solid var(--border);
+  border-radius : .75rem;
+  padding       : .625rem .875rem;
+  color         : #e4e4e7;
+  font-family   : var(--font-mono);
+  font-size     : .875rem;
+  outline       : none;
+  transition    : border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  -webkit-appearance: none;
+}
+.input-field::placeholder { color: #3f3f46; }
+.input-field:focus {
+  border-color: var(--violet-light);
+  background  : rgba(255,255,255,.06);
+  box-shadow  : 0 0 0 3px rgba(139, 92, 246, .12);
+}
+.input-field option { background: #1c1c27; color: #e4e4e7; }
+
+/* Fix calendar icon colour */
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="month"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.5);
+  cursor: pointer;
+}
+
+/* ══════════════════════════════════════
+   TABLE
+══════════════════════════════════════ */
+.th {
+  padding      : .75rem 1.25rem;
+  font-size    : .7rem;
+  font-family  : var(--font-mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color        : #52525b;
+  font-weight  : 500;
+}
+
+.expense-row {
+  border-bottom: 1px solid var(--border);
+  transition   : background 0.15s ease;
+  animation    : rowSlideIn 0.25s ease forwards;
+}
+.expense-row:hover { background: rgba(255,255,255,.025); }
+.expense-row td {
+  padding   : .875rem 1.25rem;
+  font-size : .875rem;
+  color     : #d4d4d8;
+  vertical-align: middle;
+}
+.expense-row td.amount-cell {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color      : #e4e4e7;
+}
+
+/* Inline edit inputs inside table cells */
+.inline-edit {
+  background : transparent;
+  border     : none;
+  outline    : none;
+  color      : #d4d4d8;
+  font-size  : .875rem;
+  font-family: var(--font-body);
+  width      : 100%;
+  cursor     : pointer;
+  padding    : .15rem .25rem;
+  border-radius: .3rem;
+  transition : background 0.15s ease;
+}
+.inline-edit:focus {
+  background: rgba(124, 58, 237, .15);
+  cursor    : text;
+}
+.inline-edit.mono { font-family: var(--font-mono); }
+
+/* Delete row button */
+.btn-delete {
+  width         : 1.75rem;
+  height        : 1.75rem;
+  border-radius : .4rem;
+  background    : transparent;
+  border        : none;
+  color         : #52525b;
+  cursor        : pointer;
+  display       : flex;
+  align-items   : center;
+  justify-content: center;
+  transition    : background 0.15s ease, color 0.15s ease;
+}
+.btn-delete:hover {
+  background: rgba(239,68,68,.12);
+  color     : #f87171;
+}
+
+/* ══════════════════════════════════════
+   CATEGORY BREAKDOWN CARDS
+══════════════════════════════════════ */
+.cat-card {
+  background   : rgba(255,255,255,.03);
+  border       : 1px solid var(--border);
+  border-radius: .75rem;
+  padding      : .875rem 1rem;
+  transition   : border-color 0.2s ease;
+}
+.cat-card:hover { border-color: var(--border-light); }
+
+.cat-bar-fill {
+  height       : 3px;
+  border-radius: 9999px;
+  margin-top   : .5rem;
+  transition   : width .6s cubic-bezier(.4, 0, .2, 1);
+}
+
+/* ══════════════════════════════════════
+   CATEGORY COLOUR TOKENS
+══════════════════════════════════════ */
+.cat-Housing      { background: rgba(124,58,237,.12); color:#a78bfa; border-color:rgba(124,58,237,.25); }
+.cat-Food         { background: rgba(249,115,22,.12); color:#fb923c; border-color:rgba(249,115,22,.25); }
+.cat-Transport    { background: rgba(59,130,246,.12);  color:#60a5fa; border-color:rgba(59,130,246,.25); }
+.cat-Health       { background: rgba(16,185,129,.12);  color:#34d399; border-color:rgba(16,185,129,.25); }
+.cat-Entertainment{ background: rgba(236,72,153,.12);  color:#f472b6; border-color:rgba(236,72,153,.25); }
+.cat-Shopping     { background: rgba(245,158,11,.12);  color:#fbbf24; border-color:rgba(245,158,11,.25); }
+.cat-Utilities    { background: rgba(99,102,241,.12);  color:#818cf8; border-color:rgba(99,102,241,.25); }
+.cat-Education    { background: rgba(20,184,166,.12);  color:#2dd4bf; border-color:rgba(20,184,166,.25); }
+.cat-Travel       { background: rgba(239,68,68,.12);   color:#f87171; border-color:rgba(239,68,68,.25); }
+.cat-Other        { background: rgba(113,113,122,.12); color:#a1a1aa; border-color:rgba(113,113,122,.25); }
+
+/* Category bar fill colours */
+.bar-Housing      { background: #a78bfa; }
+.bar-Food         { background: #fb923c; }
+.bar-Transport    { background: #60a5fa; }
+.bar-Health       { background: #34d399; }
+.bar-Entertainment{ background: #f472b6; }
+.bar-Shopping     { background: #fbbf24; }
+.bar-Utilities    { background: #818cf8; }
+.bar-Education    { background: #2dd4bf; }
+.bar-Travel       { background: #f87171; }
+.bar-Other        { background: #a1a1aa; }
+
+/* ══════════════════════════════════════
+   BUDGET BAR STATE
+══════════════════════════════════════ */
+#budgetBar.over-budget {
+  background: linear-gradient(90deg, #ef4444, #dc2626);
+}
+
+/* ══════════════════════════════════════
+   TOAST NOTIFICATION
+══════════════════════════════════════ */
+#toast.show {
+  opacity        : 1 !important;
+  transform      : translateY(0) !important;
+  pointer-events : auto !important;
+}
+
+/* ══════════════════════════════════════
+   ANIMATIONS
+══════════════════════════════════════ */
+@keyframes rowSlideIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ══════════════════════════════════════
+   SCROLLBAR
+══════════════════════════════════════ */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #27272a; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+
+/* ══════════════════════════════════════
+   RESPONSIVE TWEAKS
+══════════════════════════════════════ */
+@media (max-width: 640px) {
+  header .flex { flex-wrap: wrap; gap: .5rem; }
+}
